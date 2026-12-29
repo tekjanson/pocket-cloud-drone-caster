@@ -1,0 +1,17 @@
+{
+  "name": "drone-caster",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Wired Dual ATOM Echo Wi-Fi Drone Controller, Live FPV & Even G2 Video Streamer",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/verify.test.js test/chaos.test.js"
+  },
+  "dependencies": {},
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tekjanson/pocket-cloud-drone-caster.git"
+  }
+}

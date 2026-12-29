@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#050811" />
+  <title>Drone Caster · Pocket Cloud</title>
+  <link rel="stylesheet" href="./shared-ui/tokens.css" />
+  <link rel="stylesheet" href="./shared-ui/motion.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="app-bar">
+    <div class="app-brand">
+      <span class="app-badge">DC</span>
+      <div>
+        <h1>Drone Caster</h1>
+        <p class="app-sub">Wired Dual ATOM Echo Bridge · Live FPV &amp; Even G2 HUD Streamer</p>
+      </div>
+    </div>
+    <div class="bar-actions">
+      <button id="connectAllBtn" type="button" class="pc-btn pc-btn-primary">Connect &amp; Stream All</button>
+      <span id="bridgePill" class="pc-pill">Connecting&hellip;</span>
+      <span id="keepAwakePill" class="pc-pill">KeepAwake: Auto</span>
+      <button id="estopTopBtn" type="button" class="btn-estop">E-STOP (Space)</button>
+      <a class="pc-btn" href="/">Pocket Cloud &nearr;</a>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="grid-two">
+      <article class="pc-card panel-fpv">
+        <div class="panel-head">
+          <h2>Live FPV &amp; Even G2 Stream</h2>
+          <span id="videoPill" class="pc-pill">Video Idle</span>
+        </div>
+        <div class="fpv-frame-wrap">
+          <img id="fpvImg" class="fpv-img rot-180" alt="Live drone camera feed" />
+          <div id="fpvPlaceholder" class="fpv-placeholder">Click &ldquo;Start Video&rdquo; to open the Jieli FPV stream</div>
+        </div>
+        <div class="btn-row">
+          <button id="videoStartBtn" type="button" class="pc-btn pc-btn-primary">Start Video</button>
+          <button id="videoStopBtn" type="button" class="pc-btn">Stop Video</button>
+          <button id="rotateBtn" type="button" class="pc-btn">Rotate: 180&deg;</button>
+          <button id="camFrontBtn" type="button" class="pc-btn">Front Cam (0)</button>
+          <button id="camBottomBtn" type="button" class="pc-btn">Bottom Cam (1)</button>
+          <button id="photoBtn" type="button" class="pc-btn">Capture Photo</button>
+          <button id="photoG2Btn" type="button" class="pc-btn btn-g2">Snap Photo to G2</button>
+          <button id="g2StartBtn" type="button" class="pc-btn btn-g2">Stream to Even G2</button>
+          <button id="g2StopBtn" type="button" class="pc-btn">Stop Even G2</button>
+        </div>
+        <div class="form-row">
+          <label for="resSelect">Video Quality</label>
+          <select id="resSelect">
+            <option value="320x240">320x240 (Fast FPV)</option>
+            <option value="640x480">640x480 (Sharp)</option>
+          </select>
+        </div>
+        <p id="g2StatusLine" class="meta-line">Even G2: Idle · 0 frames pushed</p>
+        <p id="camStatusLine" class="meta-line">Camera: Front (0) · Photo: Ready</p>
+      </article>
+
+      <article class="pc-card panel-bridge">
+        <div class="panel-head">
+          <h2>Bridge &amp; Drone Wi-Fi</h2>
+          <span id="scoutPill" class="pc-pill">Scout Unknown</span>
+        </div>
+        <div class="form-row">
+          <label for="ssidSelect">Target Drone SSID</label>
+          <div class="inline-group">
+            <select id="ssidSelect">
+              <option value="HF_c2840bb9">HF_c2840bb9</option>
+            </select>
+            <button id="scanBtn" type="button" class="pc-btn">Scan</button>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button id="joinBtn" type="button" class="pc-btn pc-btn-primary">Join Drone AP</button>
+          <button id="probeBtn" type="button" class="pc-btn">Probe Drone</button>
+          <button id="homeBtn" type="button" class="pc-btn">Return Home (OTA)</button>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label for="protocolSelect">Flight Protocol</label>
+            <select id="protocolSelect">
+              <option value="hfun_20b">HFun / Jieli 20-byte (UDP 3456)</option>
+              <option value="wifi_uav_8b">WIFI_UAV 8-byte (UDP 8800)</option>
+              <option value="lewei_50000">Lewei / E58 8-byte (UDP 50000)</option>
+              <option value="cooingdv_7099">CooingDV 11-byte (UDP 7099)</option>
+            </select>
+          </div>
+          <div>
+            <label for="droneIpInput">Drone IP</label>
+            <input id="droneIpInput" type="text" value="192.168.80.1" />
+          </div>
+        </div>
+        <pre id="diagOut" class="diag-box">Waiting for status&hellip;</pre>
+      </article>
+    </section>
+
+    <section class="pc-card panel-sensors">
+      <div class="panel-head">
+        <h2>Live Drone Sensors &amp; Telemetry</h2>
+        <button id="refreshSensorsBtn" type="button" class="pc-btn">Refresh Sensors</button>
+      </div>
+      <div class="sensor-grid">
+        <div class="sensor-tile">
+          <div class="sensor-label">Battery</div>
+          <div id="sensorBat" class="sensor-value">--</div>
+        </div>
+        <div class="sensor-tile">
+          <div class="sensor-label">Signal (RSSI)</div>
+          <div id="sensorRssi" class="sensor-value">--</div>
+        </div>
+        <div class="sensor-tile">
+          <div class="sensor-label">SD Card</div>
+          <div id="sensorSd" class="sensor-value">--</div>
+        </div>
+        <div class="sensor-tile">
+          <div class="sensor-label">Video Stream</div>
+          <div id="sensorVideo" class="sensor-value">--</div>
+        </div>
+        <div class="sensor-tile">
+          <div class="sensor-label">Flight TX / CTP</div>
+          <div id="sensorFlight" class="sensor-value">--</div>
+        </div>
+        <div class="sensor-tile">
+          <div class="sensor-label">Even G2 Glasses</div>
+          <div id="sensorG2" class="sensor-value">--</div>
+        </div>
+        <div class="sensor-tile">
+          <div class="sensor-label">Firmware / Model</div>
+          <div id="sensorFw" class="sensor-value">--</div>
+        </div>
+        <div class="sensor-tile">
+          <div class="sensor-label">Active G2 Frame Key</div>
+          <div id="sensorG2Key" class="sensor-value">--</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pc-card panel-flight">
+      <div class="panel-head">
+        <h2>Flight Controls (Keyboard · Touch · Stadia Gamepad)</h2>
+        <span id="armPill" class="pc-pill">DISARMED</span>
+      </div>
+      <div class="btn-row">
+        <button id="armBtn" type="button" class="pc-btn pc-btn-primary">Arm Link</button>
+        <button id="disarmBtn" type="button" class="pc-btn">Disarm</button>
+        <button id="calBtn" type="button" class="pc-btn">Calibrate Gyro</button>
+        <button id="rotorBumpBtn" type="button" class="pc-btn">Safe Rotor Test (0.3s)</button>
+        <button id="takeoffBtn" type="button" class="pc-btn">Takeoff</button>
+        <button id="landBtn" type="button" class="pc-btn">Land</button>
+        <button id="flipBtn" type="button" class="pc-btn">Flip</button>
+        <button id="estopBtn" type="button" class="btn-estop">EMERGENCY STOP</button>
+      </div>
+      <div class="sticks-grid">
+        <div class="stick-card">
+          <div class="stick-title">Left Stick (Throttle / Yaw)</div>
+          <div id="leftPad" class="stick-pad" role="application" aria-label="Left control stick">
+            <div id="leftKnob" class="stick-knob"></div>
+          </div>
+          <div id="leftReadout" class="meta-line">THR: 128 · YAW: 128</div>
+        </div>
+        <div class="stick-card">
+          <div class="stick-title">Right Stick (Pitch / Roll)</div>
+          <div id="rightPad" class="stick-pad" role="application" aria-label="Right control stick">
+            <div id="rightKnob" class="stick-knob"></div>
+          </div>
+          <div id="rightReadout" class="meta-line">PIT: 128 · ROL: 128</div>
+        </div>
+      </div>
+      <p class="meta-line">Keys: W/S = Throttle, A/D = Yaw, Arrows = Pitch/Roll, Space = E-STOP. Gamepad (Stadia): Left/Right sticks + A=Takeoff, B=Land, X=Calibrate, Y=E-STOP.</p>
+    </section>
+  </main>
+
+  <script src="./shared-ui/dom.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

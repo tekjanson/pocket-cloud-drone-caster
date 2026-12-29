@@ -1,0 +1,16 @@
+{
+  "name": "drone-caster",
+  "displayName": "Drone Caster",
+  "version": "1.0.0",
+  "description": "Wired Dual ATOM Echo Wi-Fi Drone Controller, Live FPV & Even G2 Video Streamer",
+  "port": 4600,
+  "basePath": "/drone-caster",
+  "routePrefix": "/drone-caster",
+  "healthPath": "/drone-caster/api/health",
+  "entry": "server.js",
+  "sharedLibs": [
+    "event-bus",
+    "app-kit",
+    "ui-kit"
+  ]
+}
